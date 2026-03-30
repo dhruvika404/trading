@@ -1,0 +1,67 @@
+@use '../../../../scss/main.scss' as *;
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+
+.agendaTab {
+    display: flex;
+    padding: 0 0 48px 0;
+    justify-content: center;
+
+    @include respond-to("xl") {
+        padding: 0 0 40px 0;
+    }
+
+    @include respond-to("sm") {}
+
+    .lightbg {
+        border-radius: 6px;
+        border: 1px solid #EFEFEF;
+        background: #EFEFEF;
+        box-shadow: 0 3px 5px 0 rgba(148, 98, 255, 0.12);
+        padding: 12px;
+        gap: 12px;
+        display: flex;
+        align-items: center;
+
+        @include respond-to("xl") {
+            padding: 8px;
+        }
+
+        @include respond-to("sm") {
+            padding: 4px;
+        }
+
+        button {
+            width: 240px;
+            color: #01045A;
+            text-align: center;
+            font-size: 28px;
+            cursor: pointer;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 30.8px;
+            border: none;
+            letter-spacing: -0.56px;
+            text-transform: capitalize;
+            padding: 10px;
+            border-radius: 6px;
+            background: #FFF;
+            transition: .3s ease-in-out;
+
+            @include respond-to("xl") {
+                font-size: 20px;
+                width: 200px;
+            }
+
+            @include respond-to("sm") {
+                width: auto;
+                @include font14;
+                padding: 8px 24px;
+            }
+
+            &.active {
+                color: #fff;
+                background: #0643FD;
+            }
+        }
+    }
+}

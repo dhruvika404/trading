@@ -1,0 +1,280 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.tradingCarnival {
+    background-image: url('/assets/images/light-blue.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 160px 60px;
+    background-position: center;
+
+    @include respond-to("xl") {
+        padding: 100px 40px;
+    }
+
+    @include respond-to("md") {
+        padding: 100px 0;
+    }
+
+    @include respond-to("sm") {
+        padding: 60px 0px;
+    }
+
+    .sectionContainer {
+        max-width: calc(1680px + 40px);
+        padding: 0 20px;
+        margin: 0 auto;
+
+        @include respond-to("sm") {
+            padding: 0 10px;
+        }
+
+        .whitebox {
+            border-radius: 8px;
+            border: 1px solid #C4C4C4;
+            background: #FFF;
+            padding: 40px;
+
+            @include respond-to("md") {
+                padding: 20px;
+            }
+
+            @include respond-to("sm") {
+                padding: 20px 10px;
+            }
+
+            .image {
+                img {
+                    border-radius: 4px;
+                    display: block;
+                    width: 100%;
+                }
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: 1fr 400px;
+                max-width: 1320px;
+                margin: 0 auto;
+                gap: 40px;
+
+                @include respond-to("xl") {
+                    grid-template-columns: 1fr 350px;
+                    gap: 20px;
+                }
+
+                @include respond-to("md") {
+                    grid-template-columns: 1fr;
+                }
+
+                .items {
+                    &:last-child {
+                        border-left: 1px solid #C4C4C4;
+                    }
+
+                    .threeCol {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 40px;
+                        padding: 0 0 90px 0;
+
+                        @include respond-to("xl") {
+                            gap: 20px;
+                            padding: 0 0 60px 0;
+                        }
+
+                        @include respond-to("sm") {
+                            grid-template-columns: 1fr 1fr;
+                            gap: 20px;
+                            padding: 0 0 0 0;
+                        }
+
+                        .content {
+                            img {
+                                display: block;
+
+                                @include respond-to("sm") {
+                                    max-width: 40px;
+                                }
+                            }
+
+                            .text {
+                                padding: 20px 0 0 0;
+
+                                @include respond-to("sm") {
+                                    padding: 10px 0 0 0;
+                                }
+
+                                h3 {
+                                    color: #01045A;
+                                    font-size: 22px;
+                                    font-style: normal;
+                                    font-weight: 300;
+                                    line-height: 26.4px;
+                                    letter-spacing: -0.44px;
+                                    text-transform: capitalize;
+
+                                    @include respond-to("xl") {
+                                        font-size: 18px;
+                                        line-height: 22px;
+                                    }
+
+                                    @include respond-to("sm") {
+                                        @include font16;
+                                    }
+                                }
+
+                                p {
+                                    color: #01045A;
+                                    font-size: 28px;
+                                    font-style: normal;
+                                    font-weight: 500;
+                                    line-height: 33.6px;
+                                    letter-spacing: -0.56px;
+                                    text-transform: capitalize;
+
+                                    @include respond-to("xl") {
+                                        font-size: 20px;
+                                        line-height: 28px;
+                                    }
+
+                                    @include respond-to("sm") {
+                                        @include font14;
+                                        line-height: 20px;
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+
+                    .buttonAlignment {
+                        display: flex;
+                        align-items: center;
+                        gap: 20px;
+                        padding: 0 0 100px 0;
+
+                        @include respond-to("xl") {
+                            padding: 0 0 60px 0;
+                        }
+
+                        @include respond-to("sm") {
+                            padding: 0 0 40px 0;
+                            display: grid;
+                            grid-template-columns: 1fr;
+                            gap: 10px;
+                        }
+
+                        button {
+                            padding: 16px 35px;
+                            border-radius: 4px;
+                            border: 1px solid rgba(0, 0, 0, 0.00);
+                            background: var(--LOGO, #0643FD);
+                            display: flex;
+                            align-items: center;
+                            gap: 17px;
+                            color: #FFF;
+                            font-size: 18px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 32px;
+                            cursor: pointer;
+                            letter-spacing: -0.18px;
+                            text-transform: uppercase;
+
+                            @include respond-to("xl") {
+                                padding: 12px 30px;
+                                font-size: 16px;
+                            }
+
+                            @include respond-to("sm") {
+                                padding: 7px 20px;
+                                font-size: 14px;
+                                gap: 10px;
+                                justify-content: center;
+                            }
+
+                            svg {
+                                @include respond-to("xl") {
+                                    width: 16px;
+                                    height: 16px;
+                                }
+                            }
+
+                            &.outline {
+                                background-color: #fff;
+                                color: #01045A;
+                                border: 1px solid #01045A;
+                            }
+                        }
+                    }
+
+                    .textstyle {
+                        padding: 130px 0 40px 0;
+
+                        @include respond-to("xl") {
+                            padding: 100px 0 40px 0;
+                        }
+
+                        @include respond-to("md") {
+                            padding: 60px 0 40px 0;
+                        }
+
+                        @include respond-to("sm") {
+                            padding: 40px 0;
+                        }
+
+                        h2 {
+                            color: #01045A;
+                            font-size: 60px;
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 100%;
+                            letter-spacing: -0.6px;
+                            margin: 0 0 25px 0;
+                            text-transform: uppercase;
+                            max-width: 798px;
+
+                            @include respond-to("xl") {
+                                @include heading50;
+                                margin: 0 0 20px 0;
+                            }
+
+                            @include respond-to("sm") {
+                                @include heading32;
+                            }
+                        }
+
+                        p {
+                            color: #01045A;
+                            font-size: 22px;
+                            font-style: normal;
+                            font-weight: 300;
+                            line-height: 35.2px;
+                            max-width: 779px;
+
+                            @include respond-to("xl") {
+                                @include font18;
+                            }
+
+                            @include respond-to("sm") {
+                                @include font16;
+                            }
+                        }
+                    }
+
+                    .image {
+                        @include respond-to("md") {
+                            display: none;
+                        }
+
+                        img {
+                            display: block;
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

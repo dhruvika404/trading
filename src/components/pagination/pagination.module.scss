@@ -1,0 +1,70 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.paginationCenter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+
+    @include respond-to("sm") {
+        gap: 10px;
+    }
+
+    .leftArrow,
+    .rightArrow {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        svg {
+            @include respond-to("sm") {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+
+    span {
+        display: block;
+        color: #01045A;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 100%;
+
+        @include respond-to("sm") {
+            @include font14;
+        }
+    }
+
+    input {
+        width: 36px;
+        height: 30px;
+        outline: none;
+        border-radius: 9px;
+        border: 1.2px solid #01045A;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 500;
+
+        @include respond-to("sm") {
+            width: 30px;
+            height: 20px;
+            border-radius: 4px;
+        }
+    }
+
+    .line {
+        background: #01045A;
+        width: 2px;
+        height: 25px;
+    }
+
+    .rightArrow {
+        svg {
+            transform: rotate(180deg);
+        }
+    }
+
+}

@@ -1,0 +1,92 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.filterSection {
+    padding: 0 0 80px 0;
+
+    @include respond-to("sm") {
+        padding: 0 0 40px 0;
+    }
+
+    span {
+        display: block;
+        text-align: center;
+        padding: 0 0 16px 0;
+        color: var(--LOGO, #0643FD);
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 125%;
+        text-transform: uppercase;
+    }
+
+    .filterOptions {
+        overflow: hidden;
+        cursor: grab;
+        width: 100%;
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        .innerCarousel {
+            display: flex;
+            gap: 15px;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        button {
+            border-radius: 36px;
+            border: 1px solid #A2A2A2;
+            background: #FFF;
+            padding: 8px 20px 8px 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #01045A;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 30.8px;
+            letter-spacing: -0.56px;
+            text-transform: capitalize;
+            transition: 0.3s ease-in-out;
+            white-space: nowrap;
+
+            @include respond-to("sm") {
+                @include font16;
+                padding: 4px 16px 4px 4px;
+            }
+
+            &.active,
+            &:hover {
+                background: var(--LOGO, #0643FD);
+                border-color: var(--LOGO, #0643FD);
+                color: #fff;
+
+                .icon {
+                    background-color: #fff;
+
+                    svg path {
+                        stroke: var(--LOGO, #0643FD) !important;
+                    }
+                }
+            }
+
+            .icon {
+                border-radius: 60px;
+                background: #9AD9FF;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: 0.3s ease-in-out;
+
+            }
+        }
+    }
+
+}

@@ -1,0 +1,236 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.header {
+    padding: 14px 100px;
+    border-radius: 6px;
+    border-bottom: 1px solid rgba(1, 5, 97, 0.15);
+    background: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include respond-to("xl") {
+        padding: 10px 100px;
+    }
+
+    @include respond-to("md") {
+        padding: 10px 20px;
+    }
+
+    .logo {
+        img {
+            display: block;
+            max-width: 165px;
+
+            @include respond-to("sm") {
+                max-width: 120px;
+            }
+        }
+    }
+
+    .menu {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+
+        @include respond-to("md") {
+            display: none;
+        }
+
+        a {
+            display: block;
+            cursor: pointer;
+            color: #01045A;
+            font-size: 19px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 28px;
+            text-transform: capitalize;
+        }
+    }
+
+    .button {
+        @include respond-to("sm") {
+            display: none;
+        }
+
+        button {
+            border-radius: 4px;
+            color: #FFF;
+            font-size: 18px;
+            font-style: normal;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 500;
+            line-height: 32px;
+            letter-spacing: -0.18px;
+            text-transform: uppercase;
+            border: 1px solid rgba(0, 0, 0, 0.00);
+            background: #0643FD;
+            padding: 16px 35px;
+
+            @include respond-to("xl") {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            @include respond-to("sm") {
+                padding: 7px 20px;
+                font-size: 14px;
+                gap: 10px;
+            }
+
+            svg {
+                @include respond-to("xl") {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+    }
+
+    .mobileMenu {
+        display: none;
+
+        @include respond-to("md") {
+            display: block;
+        }
+
+        svg {
+            display: block;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+
+            path {
+                fill: #0643FD;
+            }
+        }
+    }
+}
+
+
+
+.mobileheader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    background: #fff;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+
+    .mobileTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        border-bottom: 1px solid rgba(1, 5, 90, 0.1);
+
+        .logo {
+            img {
+                max-width: 120px;
+                display: block;
+            }
+        }
+
+        .closeIcon {
+            color: #0643FD;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .mobileBody {
+
+        padding: 40px 20px;
+        height: calc(100dvh - 177px);
+        overflow: auto;
+
+        .menu {
+
+
+            a {
+                color: #01045A;
+                font-size: 32px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: color 0.3s;
+                padding: 0 0 40px 0;
+                display: block;
+
+                &:last-child {
+                    padding: 0;
+                }
+
+                &:hover {
+                    color: #0643FD;
+                }
+            }
+        }
+
+        .button {
+            display: block !important; // Override desktop hide
+
+            button {
+                width: 100%;
+                justify-content: center;
+                padding: 16px;
+                font-size: 18px;
+            }
+        }
+    }
+
+    .button {
+
+        button {
+            border-radius: 4px;
+            color: #FFF;
+            width: 100%;
+            justify-content: center;
+            font-size: 18px;
+            font-style: normal;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 500;
+            line-height: 32px;
+            letter-spacing: -0.18px;
+            text-transform: uppercase;
+            border: 1px solid rgba(0, 0, 0, 0.00);
+            background: #0643FD;
+            padding: 16px 35px;
+
+            @include respond-to("xl") {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            @include respond-to("sm") {
+                padding: 7px 20px;
+                font-size: 14px;
+                gap: 10px;
+            }
+
+            svg {
+                @include respond-to("xl") {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+    }
+
+    .mobileFooter {
+        padding: 20px;
+    }
+}

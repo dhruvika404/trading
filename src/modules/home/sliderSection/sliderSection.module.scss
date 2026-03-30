@@ -1,0 +1,330 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.sliderSection {
+    padding: 160px 0;
+    background-image: url('/assets/images/light-gray.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+
+    @include respond-to("xl") {
+        padding: 100px 0;
+    }
+
+    @include respond-to("sm") {
+        padding: 60px 0;
+    }
+
+    .container {
+        max-width: calc(1050px + 40px);
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .title {
+        padding: 0 0 80px 0;
+
+        @include respond-to("xl") {
+            padding: 0 0 60px 0;
+        }
+
+        @include respond-to("sm") {
+            padding: 0 0 40px 0;
+        }
+
+        h2 {
+            color: #01045A;
+            text-align: center;
+            font-size: 76px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 100%;
+            max-width: 788px;
+            margin: 0 auto 18px auto;
+            letter-spacing: -0.76px;
+            text-transform: uppercase;
+
+            @include respond-to("xl") {
+                @include heading50;
+            }
+
+            @include respond-to("sm") {
+                @include heading32;
+            }
+        }
+
+        p {
+            color: #01045A;
+            text-align: center;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 32px;
+            max-width: 679px;
+            margin: 0 auto;
+
+            @include respond-to("xl") {
+                @include font18;
+            }
+
+            @include respond-to("sm") {
+                @include font16;
+            }
+
+        }
+    }
+
+    .sliderMain {
+        position: relative;
+        max-width: 800px;
+        height: 500px;
+        margin: 0 auto 0;
+        display: flex;
+        justify-content: flex-start;
+
+        @include respond-to("xl") {
+            max-width: 80%;
+            margin: 0;
+        }
+    }
+
+    .cardsWrapper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        perspective: 1000px;
+        margin-top: 80px;
+        /* Allow cards to move up without leaving the section */
+    }
+
+    .mobileHide {
+        @include respond-to("sm") {
+            display: none;
+        }
+    }
+
+    .card {
+        position: absolute;
+        max-width: 890px;
+        width: 100%;
+        border-radius: 4px;
+        /* from image, corners are mostly square or slightly rounded */
+        padding: 45px;
+        display: flex;
+        gap: 32px;
+        transform-origin: top left;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+
+        @include respond-to("xl") {
+            padding: 40px;
+        }
+
+        .imageWrapper {
+            flex-shrink: 0;
+            width: 220px;
+            height: 316px; // 380 - 64 padding = 316
+            border-radius: 4px;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 4px;
+            }
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            .quote {
+                color: #01045A;
+                font-size: 26px;
+                font-weight: 700;
+                line-height: 36px;
+                margin-bottom: 20px;
+                margin-top: -10px;
+
+                @include respond-to("xl") {
+                    font-size: 20px;
+                    line-height: 30px;
+                }
+            }
+
+            .desc {
+                color: #01045A;
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 24px;
+                margin-bottom: auto;
+                opacity: 0.8;
+            }
+
+            .divider {
+                height: 1px;
+                width: 100%;
+                background: rgba(1, 4, 90, 0.2);
+                margin: 24px 0;
+
+                @include respond-to("xl") {
+                    margin: 20px 0;
+                }
+            }
+
+            .author {
+                .name {
+                    color: #01045A;
+                    font-size: 20px;
+                    font-weight: 700;
+                    margin-bottom: 4px;
+                }
+
+                .role {
+                    color: #01045A;
+                    font-size: 14px;
+                    font-weight: 400;
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+
+    .navControls {
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 99;
+        gap: 10px;
+        background: #fff;
+        width: fit-content;
+        padding: 10px;
+        border-radius: 40px;
+        margin-left: 12%;
+        margin-top: 40px;
+
+        .navBtn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #000225;
+            color: #fff;
+            display: flex;
+            border: none;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s ease;
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            &:hover {
+                transform: scale(1.1);
+                background: #0f4eff;
+            }
+        }
+    }
+
+    .sticker {
+        position: absolute;
+        bottom: -20px;
+        right: -30px;
+        width: 150px;
+        height: 150px;
+        z-index: 60;
+        animation: spin 15s linear infinite;
+
+        svg {
+            display: block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    }
+
+    .mobileSliderShow {
+        display: none;
+
+        @include respond-to("sm") {
+            display: block;
+        }
+
+        .flexbox {
+            display: flex;
+            overflow: auto;
+            scrollbar-width: none;
+            padding: 0 10px;
+            gap: 10px;
+
+            .items {
+                width: 260px;
+                max-width: 260px;
+                min-width: 260px;
+                background: #9AD9FF;
+                padding: 12px;
+                border-radius: 8px;
+            }
+
+            .image {
+                img {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 8px;
+                    display: block;
+                }
+            }
+
+            .details {
+                padding: 14px 0 0 0;
+
+                .author {
+                    h4 {
+                        color: #01045A;
+                        @include font16;
+                        font-weight: 500;
+                        text-transform: capitalize;
+                    }
+
+                    span {
+                        color: #01045A;
+                        @include font14;
+                        font-weight: 400;
+                        opacity: 0.8;
+                    }
+                }
+
+                .divider {
+                    height: 1px;
+                    width: 100%;
+                    background: rgba(1, 4, 90, 0.2);
+                    margin: 10px 0;
+
+                }
+
+                h3 {
+                    color: #01045A;
+                    @include font18;
+                    font-weight: 500;
+                    text-transform: capitalize;
+                }
+
+                p {
+                    color: #01045A;
+                    @include font14;
+                    font-weight: 400;
+                    line-height: 24px;
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+}

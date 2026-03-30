@@ -1,0 +1,9 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.mainImage {
+    img {
+        display: block;
+        width: 100%;
+    }
+}

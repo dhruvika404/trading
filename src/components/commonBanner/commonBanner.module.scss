@@ -1,0 +1,115 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.commonBanner {
+    background-image: url('/assets/images/herobanner.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 24px 24px 10px 24px;
+    width: 100%;
+
+    @include respond-to("sm") {
+        padding: 10px;
+    }
+
+    .whitebackground {
+        background-image: url('/assets/images/white-bg.png');
+        background-repeat: no-repeat;
+        border-radius: 6px;
+        min-height: 560px;
+        background-size: cover;
+        background-position: bottom center;
+        position: relative;
+
+        @include respond-to("xl") {
+            min-height: 500px;
+        }
+
+        @include respond-to("sm") {
+            min-height: auto;
+            height: auto;
+        }
+
+        .heightSection {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            height: calc(560px - 122px);
+
+            @include respond-to("xl") {
+                min-height: calc(500px - 120px);
+
+            }
+
+            @include respond-to("sm") {
+                min-height: auto;
+                height: auto;
+                padding: 60px 0;
+
+            }
+        }
+
+        .container {
+            max-width: calc(1575px + 40px);
+            padding: 0 20px;
+            margin: 0 auto;
+
+            span {
+                color: var(--LOGO, #0643FD);
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 600;
+                display: block;
+                line-height: 125%;
+                text-align: center;
+
+                @include respond-to("sm") {
+                    @include font14;
+                }
+            }
+
+            h1 {
+                margin: 16px 0;
+                color: #01045A;
+                font-size: 80px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 100%;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                text-align: center;
+
+                @include respond-to("xl") {
+                    @include heading50;
+                    margin: 10px 0;
+                }
+
+                @include respond-to("sm") {
+                    @include heading32;
+                    letter-spacing: 0px;
+                    margin: 10px 0;
+                }
+            }
+
+            p {
+                color: #606060;
+                font-size: 22px;
+                font-style: normal;
+                margin: 0 0 20px 0;
+                font-weight: 300;
+                line-height: 125%;
+                text-align: center;
+
+                @include respond-to("xl") {
+                    @include font18;
+                }
+
+                @include respond-to("sm") {
+                    margin: 0;
+                    @include font16;
+                }
+            }
+        }
+    }
+
+}

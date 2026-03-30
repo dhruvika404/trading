@@ -1,0 +1,158 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.powerfulTracks {
+    background-image: url('/assets/images/light-banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    padding: 20px;
+
+    @include respond-to("sm") {
+        padding: 10px;
+    }
+
+    .whitebackground {
+        padding: 160px 80px;
+        background-color: #fff;
+        border-radius: 8px;
+
+        @include respond-to("xl") {
+            padding: 100px 20px;
+        }
+
+        @include respond-to("sm") {
+            padding: 40px 10px;
+        }
+
+        .title {
+            padding: 0 0 80px 0;
+
+            @include respond-to("xl") {
+                padding: 0 0 60px 0;
+            }
+
+            @include respond-to("sm") {
+                padding: 0 0 40px 0;
+            }
+
+            h2 {
+                color: #01045A;
+                text-align: center;
+                font-size: 76px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 100%;
+                letter-spacing: -0.76px;
+                text-transform: uppercase;
+                max-width: 1066px;
+                margin: 0 auto 24px auto;
+
+                @include respond-to("xl") {
+                    @include heading50;
+                    max-width: 900px;
+                }
+
+                @include respond-to("sm") {
+                    @include heading32;
+                }
+            }
+
+            p {
+                color: #01045A;
+                text-align: center;
+                font-size: 20px;
+                font-weight: 300;
+                line-height: 32px;
+                max-width: 657px;
+                margin: 0 auto;
+
+                @include respond-to("xl") {
+                    @include font18;
+                }
+
+                @include respond-to("sm") {
+                    @include font16;
+                }
+
+            }
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+
+        @include respond-to("md") {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @include respond-to("sm") {
+            grid-template-columns: 1fr;
+        }
+
+        .items {
+            border-radius: 24px;
+            background: #EFEFEF;
+            padding: 40px 40px 0 40px;
+
+            @include respond-to("xl") {
+                padding: 20px 20px 0 20px;
+                border-radius: 20px;
+            }
+
+            .image {
+                img {
+                    display: block;
+                    width: 100%;
+                }
+            }
+
+            .content {
+                padding: 0 0 24px 0;
+
+                @include respond-to("xl") {
+                    padding: 0 0 20px 0;
+                }
+
+                h3 {
+                    color: #01045A;
+                    font-size: 40px;
+                    font-style: normal;
+                    font-weight: 500;
+                    margin: 0 0 13px 0;
+                    line-height: 125%;
+
+                    @include respond-to("xl") {
+                        font-size: 25px;
+                        margin: 0 0 10px 0;
+                    }
+
+                    @include respond-to("sm") {
+                        font-size: 22px;
+                        margin: 0 0 8px 0;
+                    }
+                }
+
+                p {
+                    color: #01045A;
+                    font-size: 20px;
+                    font-style: normal;
+                    font-weight: 300;
+                    line-height: 125%;
+
+                    @include respond-to("xl") {
+                        @include font18;
+                    }
+
+                    @include respond-to("sm") {
+                        @include font16;
+                    }
+                }
+            }
+        }
+    }
+}

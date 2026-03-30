@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+input,
+button,
+::placeholder,
+body {
+  font-family: var(--font-kanit);
+}
+
+a {
+  text-decoration: none;
+}
+
+.container-md {
+  max-width: calc(1320px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-md2 {
+  max-width: calc(1300px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+.container-lg {
+  max-width: calc(1350px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-lg2 {
+  max-width: calc(1440px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-xl {
+  max-width: calc(1680px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.container-sm {
+  max-width: calc(1020px + 40px);
+  padding: 0 20px;
+  margin: 0 auto;
+}

@@ -1,0 +1,119 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.tableOfContent {
+    padding: 60px 0;
+
+    .grid {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 50px;
+
+        @include respond-to("md") {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @include respond-to("sm") {
+            gap: 20px;
+        }
+
+        .blogDetails {
+            h2 {
+                color: #01045A;
+                font-size: 30px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 100%;
+                margin: 0 0 24px 0;
+
+                @include respond-to("sm") {
+                    font-size: 26px;
+                    margin: 0 0 20px 0;
+                }
+            }
+
+            p {
+
+                color: #01045A;
+                font-size: 20px;
+                font-style: normal;
+                font-weight: 300;
+                line-height: 100%;
+                margin: 0 0 24px 0;
+
+                @include respond-to("sm") {
+                    @include font16;
+                    margin: 0 0 20px 0;
+                }
+            }
+        }
+
+        .box {
+            border-radius: 24px;
+            background: #92DEFD;
+            padding: 24px;
+            position: sticky;
+            top: 60px;
+
+            @include respond-to("sm") {
+                padding: 20px;
+                border-radius: 8px;
+            }
+
+            .details {
+                padding: 24px 0 0 0;
+
+                @include respond-to("sm") {
+                    padding: 20px 0 0 0;
+                }
+
+                ol {
+                    padding: 0 0 0 20px;
+                    margin: 0px;
+
+                    li {
+                        color: #01045A;
+                        font-size: 20px;
+                        cursor: pointer;
+                        font-weight: 300;
+                        line-height: 150%;
+                        padding: 0 0 16px 0;
+
+                        @include respond-to("sm") {
+                            @include font16;
+                            padding: 0 0 10px 0;
+                        }
+
+                        &:last-child {
+                            padding: 0;
+                        }
+                    }
+                }
+            }
+
+            .title {
+                padding: 0 0 24px 0;
+                border-bottom: 1px solid #01045A;
+
+                @include respond-to("sm") {
+                    padding: 0 0 20px 0;
+                }
+
+                h2 {
+                    color: #01045A;
+                    font-size: 28px;
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 150%;
+
+                    @include respond-to("sm") {
+                        font-size: 20px;
+                        line-height: 20px;
+                    }
+                }
+            }
+        }
+
+    }
+}
